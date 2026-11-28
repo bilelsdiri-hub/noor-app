@@ -15,6 +15,14 @@ jobs:
       - run: flutter create --platforms=android --project-name noor_app .
       - run: rm -rf test
       - run: python3 setup.py
+      - name: signing key
+        env:
+          KEY: ${{ secrets.DEBUG_KEYSTORE }}
+        run: |
+          test -n "$KEY"
+          mkdir -p ~/.android
+          echo "$KEY" | base64 -d -i > ~/.android/debug.keystore
+          keytool -list -keystore ~/.android/debug.keystore -storepass android
       - run: flutter pub get
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
