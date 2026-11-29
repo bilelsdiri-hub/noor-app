@@ -25,13 +25,13 @@ jobs:
           echo "$KEY" | base64 -d -i > "$HOME/noor.keystore"
           echo "android.signingConfigs.debug.storeFile = file('$HOME/noor.keystore')" >> android/app/build.gradle
       - run: flutter pub get
-      - run: flutter build apk --debug
+      - run: flutter build apk --profile
       - name: check signature
         run: |
           SIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -n 1)
-          $SIGNER verify --print-certs build/app/outputs/flutter-apk/app-debug.apk | tee cert.txt
+          $SIGNER verify --print-certs build/app/outputs/flutter-apk/app-profile.apk | tee cert.txt
           grep -i 6a7c3bd78edbd9152eebb8d7f41e2c9a6adce315ef0f81504ee7c8decf807e6b cert.txt
       - uses: actions/upload-artifact@v4
         with:
           name: noor-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-profile.apk
