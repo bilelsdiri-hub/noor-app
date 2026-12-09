@@ -5,7 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: if [ -f "noor (1).zip" ]; then unzip -o "noor (1).zip" -x '.github/*'; fi
+        with:
+          fetch-depth: 2
+      - run: Z=$(git diff --name-only HEAD~1 HEAD | grep '\.zip$' | head -1); echo "zip=$Z"; if [ -n "$Z" ]; then unzip -o "$Z" -x '.github/*'; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
