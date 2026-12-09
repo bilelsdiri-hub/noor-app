@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: if [ -f noor.zip ]; then unzip -o noor.zip -x '.github/*'; fi
+      - run: if [ -f "noor (1).zip" ]; then unzip -o "noor (1).zip" -x '.github/*'; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
