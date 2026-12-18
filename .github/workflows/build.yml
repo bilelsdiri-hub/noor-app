@@ -1,5 +1,7 @@
 name: build-apk
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,3 +39,12 @@ jobs:
         with:
           name: noor-apk
           path: build/app/outputs/flutter-apk/app-profile.apk
+      - name: publish release for in-app update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          cp build/app/outputs/flutter-apk/app-profile.apk adam.apk
+          { echo "v=$V"; if [ -f changelog.txt ]; then cat changelog.txt; fi; } > notes.txt
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest adam.apk --title "Adam $V" --notes-file notes.txt --latest
